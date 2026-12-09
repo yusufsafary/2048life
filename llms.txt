@@ -1,0 +1,30 @@
+# 2048 LIFE
+
+Living pixel tiles on Robinhood Chain. A collection of 2,048 animated tile characters based on classic puzzle game 2048. Every tile carries a class number from 2 to 2048, a face, and mixed gear. Class colors copy classic board colors; class 2048 is a crowned grail class with only 16 pieces.
+
+## Facts
+- Supply: 2,048 tiles across 11 classes (2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048)
+- Whitelist: 512 spots, free mint, entry via four X tasks, one wallet per person
+- Public: 1,536 tiles at $1 per tile (about 0.00068 ETH)
+- Mint: OpenSea via SeaDrop on Robinhood Chain (chain ID 4663)
+- Royalty: 10%
+- Phase two: staking vault plus a $2048 token as staking rewards; phase two is not live
+- Contract address: published at mint
+
+## Pages
+- Home: https://2048.life/
+- Collection: https://2048.life/collection
+- Whitelist: https://2048.life/whitelist
+- Staking preview: https://2048.life/stake
+- Token $2048: https://2048.life/token
+- Whitepaper: https://2048.life/whitepaper
+- Docs: https://2048.life/docs
+- About: https://2048.life/about
+- Terms of Use: https://2048.life/terms
+- Privacy Policy: https://2048.life/privacy
+- Disclaimer: https://2048.life/disclaimer
+
+## Links
+- X: https://x.com/2048life
+- OpenSea: https://opensea.io
+- Robinhood Chain Explorer: https://explorer.mainnet.chain.robinhood.com
