@@ -21,8 +21,15 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
+        var el = entry.target;
+        el.classList.add("in");
+        io.unobserve(el);
+        // Once revealed, drop reveal classes and inline delay so a card's
+        // own hover transitions run at natural speed.
+        setTimeout(function () {
+          el.classList.remove("rv", "in");
+          el.style.transitionDelay = "";
+        }, 900);
       }
     });
   }, { threshold: 0.12 });
