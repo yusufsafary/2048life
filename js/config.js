@@ -4,6 +4,6 @@
 const CONFIG = {
   WL_ENDPOINT: "https://formsubmit.co/ajax/placeholder",
   OPENSEA_URL: "https://opensea.io",
-  X_URL: "https://x.com/2048life",
+  X_URL: "https://x.com/2048lifeRH",
   X_HANDLE: "@2048life"
 };
