@@ -6,9 +6,11 @@ function slideRow(row) {
   var tiles = row.filter(function (v) { return v !== 0; });
   var out = [];
   var gained = 0;
+  var mergedAt = [];
   for (var i = 0; i < tiles.length; i++) {
     if (i + 1 < tiles.length && tiles[i] === tiles[i + 1]) {
       var merged = tiles[i] * 2;
+      mergedAt.push(out.length);
       out.push(merged);
       gained += merged;
       i++;
@@ -17,7 +19,7 @@ function slideRow(row) {
     }
   }
   while (out.length < 4) out.push(0);
-  return { row: out, gained: gained };
+  return { row: out, gained: gained, mergedAt: mergedAt };
 }
 
 function transpose(board) {
@@ -39,17 +41,25 @@ function move(board, dir) {
   if (dir === "right" || dir === "down") {
     work = work.map(function (r) { return r.slice().reverse(); });
   }
+  var flipped = dir === "right" || dir === "down";
+  var swapped = dir === "up" || dir === "down";
+  var mergedCells = [];
   for (i = 0; i < 4; i++) {
     res = slideRow(work[i]);
     work[i] = res.row;
     gained += res.gained;
+    for (var m = 0; m < res.mergedAt.length; m++) {
+      var wi = i, wj = res.mergedAt[m];
+      if (flipped) wj = 3 - wj;
+      mergedCells.push(swapped ? [wj, wi] : [wi, wj]);
+    }
   }
   if (dir === "right" || dir === "down") {
     work = work.map(function (r) { return r.slice().reverse(); });
   }
   if (dir === "up" || dir === "down") work = transpose(work);
   var changed = JSON.stringify(work) !== JSON.stringify(board);
-  return { board: work, gained: gained, changed: changed };
+  return { board: work, gained: gained, changed: changed, merged: mergedCells };
 }
 
 function emptyCells(board) {
@@ -107,13 +117,15 @@ if (typeof document !== "undefined") {
       spawn(board, Math.random);
     }
 
-    function render(newCell) {
+    function render(newCell, mergedCells) {
+      var mergedSet = {};
+      (mergedCells || []).forEach(function (cell) { mergedSet[cell[0] + "," + cell[1]] = true; });
       boardEl.innerHTML = "";
       for (var r = 0; r < 4; r++)
         for (var c = 0; c < 4; c++) {
           var v = board[r][c];
           var d = document.createElement("div");
-          d.className = "tile " + (v === 0 ? "empty" : "t" + v) + (newCell && newCell[0] === r && newCell[1] === c ? " pop" : "");
+          d.className = "tile " + (v === 0 ? "empty" : "t" + v) + (newCell && newCell[0] === r && newCell[1] === c ? " pop" : "") + (mergedSet[r + "," + c] ? " merge" : "");
           d.textContent = v === 0 ? "·" : String(v);
           boardEl.appendChild(d);
         }
@@ -139,7 +151,7 @@ if (typeof document !== "undefined") {
         for (var c = 0; c < 4; c++)
           if (JSON.stringify(board[r][c]) !== JSON.stringify(JSON.parse(preSpawn)[r][c])) cell = [r, c];
       void before; void cell;
-      render(cell);
+      render(cell, res.merged);
       if (!won && hasWon(board)) {
         won = true;
         msgEl.textContent = "2048 made. Crown energy. Keep merging.";
