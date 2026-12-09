@@ -25,6 +25,6 @@ Living pixel tiles on Robinhood Chain. A collection of 2,048 animated tile chara
 - Disclaimer: https://2048.life/disclaimer
 
 ## Links
-- X: https://x.com/2048life
+- X: https://x.com/2048lifeRH
 - OpenSea: https://opensea.io
 - Robinhood Chain Explorer: https://explorer.mainnet.chain.robinhood.com
