@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitelist · 2048 LIFE</title>
+<meta name="description" content="512 free whitelist spots for 2048 LIFE. Four X tasks, one wallet per person, free mint on Robinhood Chain.">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<meta property="og:title" content="Whitelist · 2048 LIFE">
+<meta property="og:description" content="512 free whitelist spots for 2048 LIFE. Four X tasks, one wallet per person, free mint on Robinhood Chain.">
+<meta property="og:image" content="https://2048.life/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=1">
+</head>
+<body>
+<header class="site">
+<div class="wrap nav">
+<a class="brand" href="/" aria-label="2048 LIFE home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="#c8ff1e"/><rect x="9" y="11" width="6" height="6" fill="#171008"/><rect x="19" y="11" width="6" height="6" fill="#171008"/><path d="M10 20 q7 6 14 0" stroke="#171008" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>2048 <b>LIFE</b></span></a>
+<nav>
+<a href="/collection">Collection</a>
+<a href="/whitelist">Whitelist</a>
+<a href="/stake">Stake</a>
+<a href="/token">Token</a>
+<a href="/docs">Docs</a>
+</nav>
+<div class="spacer"></div>
+<a class="btn lime small" href="https://opensea.io" target="_blank" rel="noopener">Mint on OpenSea</a>
+<span class="pill">Opens soon</span>
+<button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+<div class="wrap mobile-menu">
+<a href="/collection">01 · Collection</a>
+<a href="/whitelist">02 · Whitelist</a>
+<a href="/stake">03 · Stake</a>
+<a href="/token">04 · Token</a>
+<a href="/docs">05 · Docs</a>
+<a href="/whitepaper">06 · Whitepaper</a>
+<a href="/about">07 · About</a>
+<a href="https://opensea.io" target="_blank" rel="noopener">Mint on OpenSea</a>
+</div>
+</header>
+
+<main>
+<section>
+<div class="wrap">
+<div class="eyebrow"><span class="mono">Whitelist · 512 spots</span></div>
+<h1 style="font-size:clamp(2.2rem,6vw,3.6rem)">Earn a free mint</h1>
+<p class="lede" style="margin-top:10px">Whitelist wallets mint free, one tile per wallet, gas only. Spots go to real humans who finish four X tasks in order. Bots and duplicate entries get removed.</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><div><h3>Follow on X</h3><p>Follow <a href="https://x.com/2048life" target="_blank" rel="noopener">@2048life</a> so mint news lands in your feed.</p></div></div>
+<div class="step"><div class="num">2</div><div><h3>Like and repost</h3><p>Like and repost a pinned launch post on X.</p></div></div>
+<div class="step"><div class="num">3</div><div><h3>Comment and copy a link</h3><p>Comment on a pinned post, copy your comment link for signup form below.</p></div></div>
+<div class="step"><div class="num">4</div><div><h3>Register one wallet</h3><p>Add one ETH wallet address. One person, one wallet, one free mint.</p></div></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>House rules</h3>
+<p>One person, one wallet. Duplicate entries get removed. Bought or fake engagement gets removed. Signup only counts once a form endpoint confirms your entry, so watch for a saved message after you submit.</p>
+</div>
+<h2 style="margin-top:30px">Signup form</h2>
+<p class="lede">Use a same X handle and comment link from your tasks, plus a wallet you control.</p>
+<form class="wl" id="wl-form" novalidate>
+<div class="field" id="f-username">
+<label for="wl-username">X username</label>
+<input id="wl-username" name="x_username" type="text" placeholder="@yourhandle" autocomplete="off">
+<span class="hint">Handle used for tasks one to three.</span>
+<span class="err">Enter a valid X username: letters, numbers, underscores only.</span>
+</div>
+<div class="field" id="f-comment">
+<label for="wl-comment">Comment link</label>
+<input id="wl-comment" name="comment_link" type="url" placeholder="https://x.com/you/status/1234567890" autocomplete="off">
+<span class="hint">Full link to your comment on a pinned post.</span>
+<span class="err">Paste a full X status link, shaped like x.com/you/status/123.</span>
+</div>
+<div class="field" id="f-wallet">
+<label for="wl-wallet">ETH wallet address</label>
+<input id="wl-wallet" name="wallet" type="text" placeholder="0x..." autocomplete="off" spellcheck="false">
+<span class="hint">Robinhood Chain is EVM, so any 0x address works. Never share keys or seed phrases anywhere.</span>
+<span class="err">Enter a valid 0x address, 42 characters long.</span>
+</div>
+<button class="btn lime" id="wl-submit" type="submit">Save my spot</button>
+<div class="status" id="wl-status" role="status"></div>
+</form>
+<p class="mono dim" style="margin-top:14px">Whitelist mint: free · Public mint: $1 · Mint on OpenSea via SeaDrop</p>
+</div>
+</section>
+</main>
+<footer class="site">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="brand" href="/" aria-label="2048 LIFE home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="#c8ff1e"/><rect x="9" y="11" width="6" height="6" fill="#171008"/><rect x="19" y="11" width="6" height="6" fill="#171008"/><path d="M10 20 q7 6 14 0" stroke="#171008" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>2048 <b>LIFE</b></span></a>
+<p style="margin-top:12px">Living pixel tiles on Robinhood Chain. A 2,048 piece collection built around a classic puzzle board.</p>
+<p class="mono" style="margin-top:14px">Contract: published at mint</p>
+<p style="margin-top:6px">Royalty 10% · Chain: Robinhood Chain · Chain ID 4663</p>
+</div>
+<div>
+<h4>Project</h4>
+<a href="/collection">Collection</a>
+<a href="/whitelist">Whitelist</a>
+<a href="/stake">Stake</a>
+<a href="/token">Token $2048</a>
+<a href="/docs">Docs</a>
+<a href="/whitepaper">Whitepaper</a>
+</div>
+<div>
+<h4>Legal</h4>
+<a href="/about">About</a>
+<a href="/terms">Terms of Use</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/disclaimer">Disclaimer</a>
+</div>
+<div>
+<h4>Links</h4>
+<a href="https://opensea.io" target="_blank" rel="noopener">OpenSea</a>
+<a href="https://explorer.mainnet.chain.robinhood.com" target="_blank" rel="noopener">Robinhood Chain Explorer</a>
+<a href="https://x.com/2048life" target="_blank" rel="noopener">X · @2048life</a>
+</div>
+</div>
+<div class="foot-bottom">
+<span>© 2026 2048 LIFE</span>
+<span>Mint runs on OpenSea via SeaDrop</span>
+</div>
+</div>
+</footer>
+<script src="/js/config.js?v=1"></script>
+<script src="/js/site.js?v=1"></script>
+<script src="/js/wl.js?v=1"></script>
+</body>
+</html>
