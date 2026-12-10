@@ -1,3 +1,10 @@
+// Store badges are coming-soon placeholders: clicks go nowhere.
+(function () {
+  document.querySelectorAll(".store-badge").forEach(function (badge) {
+    badge.addEventListener("click", function (e) { e.preventDefault(); });
+  });
+})();
+
 // Mobile menu toggle.
 (function () {
   var burger = document.querySelector(".burger");
@@ -16,7 +23,7 @@
 // IntersectionObserver, so no-JS visits still see everything.
 (function () {
   if (!("IntersectionObserver" in window)) return;
-  var targets = document.querySelectorAll(".card, .step, .ladder-row, details, .art-band, .game-shell, .score-box");
+  var targets = document.querySelectorAll(".card, .step, .ladder-row, details, .art-band, .game-shell, .score-box, .rail-card, .app-panel");
   if (!targets.length) return;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
