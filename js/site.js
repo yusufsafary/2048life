@@ -5,6 +5,19 @@
   });
 })();
 
+// Living collage video: reduced motion means poster only, no playback.
+(function () {
+  var video = document.querySelector(".collage-frame video");
+  if (!video) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.removeAttribute("autoplay");
+    video.pause();
+    var src = video.querySelector("source");
+    if (src) src.remove();
+    video.load();
+  }
+})();
+
 // Mobile menu toggle.
 (function () {
   var burger = document.querySelector(".burger");
@@ -23,7 +36,7 @@
 // IntersectionObserver, so no-JS visits still see everything.
 (function () {
   if (!("IntersectionObserver" in window)) return;
-  var targets = document.querySelectorAll(".card, .step, .ladder-row, details, .art-band, .game-shell, .score-box, .rail-card, .app-panel");
+  var targets = document.querySelectorAll(".card, .step, .ladder-row, details, .art-band, .game-shell, .score-box, .rail-card, .app-panel, .collage-panel");
   if (!targets.length) return;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
