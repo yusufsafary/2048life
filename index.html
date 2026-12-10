@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <header class="site">
@@ -58,7 +58,7 @@
 <div class="life-word">LIFE</div>
 <p>Every tile lives. Every tile merges. One tile wears a crown. 2048 LIFE is a collection of 2,048 animated pixel tiles, each carrying a number, a face, and a pile of gear. Bigger number, rarer tile.</p>
 </div>
-<div class="cell hero-king"><img class="king-float" src="img/king-tile.webp" alt="Golden tile 2048 character wearing a jeweled crown" width="1120" height="2240"></div>
+<div class="cell hero-king"><img class="king-float" src="img/king-tile.webp" alt="Golden tile 2048 character wearing a jeweled crown" width="1120" height="2240"><span class="stamp">Grail class · Only 16 exist</span></div>
 <div class="cell hero-cta">
 <a class="btn lime" href="whitelist">Join whitelist</a>
 <a class="btn ghost" href="https://opensea.io" target="_blank" rel="noopener">Mint on OpenSea</a>
@@ -74,12 +74,30 @@
 </div>
 </section>
 
+<section class="app-sec">
+<div class="wrap">
+<div class="app-panel">
+<div>
+<div class="eyebrow"><span class="mono">Mobile app</span></div>
+<h2 class="app-title">A pocket board is coming</h2>
+<p class="app-note">Mobile app in development. Mint stays on web and OpenSea.</p>
+</div>
+<div class="store-row">
+<a class="store-badge" href="#" aria-disabled="true" aria-label="App Store, coming soon"><svg width="27" height="33" viewBox="0 0 384 512" fill="#ffffff" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="sb-text"><span class="sb-small">Download on</span><span class="sb-big">App Store</span></span><span class="soon">Coming soon</span></a>
+<a class="store-badge" href="#" aria-disabled="true" aria-label="Google Play, coming soon"><svg width="26" height="29" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3.5,2.2 20.8,12 3.5,8.6" fill="#00f076"/><polygon points="3.5,8.6 20.8,12 3.5,15.4" fill="#ffce00"/><polygon points="3.5,15.4 20.8,12 3.5,21.8" fill="#ff3a44"/><polygon points="3.5,2.2 8.2,6.8 9.6,12 8.2,17.2 3.5,21.8" fill="#00a0ff"/></svg><span class="sb-text"><span class="sb-small">Get it on</span><span class="sb-big">Google Play</span></span><span class="soon">Coming soon</span></a>
+</div>
+</div>
+</div>
+</section>
+
 <section>
 <div class="wrap">
-<div class="eyebrow"><span class="mono">Signature board</span></div>
+<div class="eyebrow"><span class="mono">Arcade · Play now</span></div>
 <h2>Play a round</h2>
 <p class="lede">A working slice of board life, built into this page. Arrow keys, WASD, or a swipe: slide tiles, merge matching pairs, chase a glowing 2048.</p>
-<div class="game-shell" style="margin-top:18px">
+<div class="game-stage" style="margin-top:18px">
+<div class="game-head"><span class="mono">2048 LIFE · Arcade board</span><div class="ctrl-chips"><span class="ctrl-chip">Arrow keys</span><span class="ctrl-chip">WASD</span><span class="ctrl-chip">Swipe</span></div></div>
+<div class="game-shell">
 <div><div class="game-board" id="game-board" aria-label="Playable 2048 board"></div></div>
 <div>
 <div class="score-row">
@@ -91,6 +109,30 @@
 <button class="btn lime" id="game-again" type="button" style="margin-top:14px">New round</button>
 </div>
 </div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="eyebrow"><span class="mono">Collection · 2,048 tiles</span></div>
+<h2>Meet every tile</h2>
+<p class="lede">Eleven classes climb one ladder. Faces, gear, and glow grow with each number. Swipe sideways and walk from a sleepy 2 to a crowned 2048.</p>
+<div class="rail" style="margin-top:16px">
+<div class="rail-card grail king"><img src="img/king-tile.webp" alt="Golden tile 2048 character wearing a jeweled crown" width="1120" height="2240" loading="lazy"><div class="rc-num">2048</div><div class="rc-name">King tile</div><div class="rc-count">Crowned grail · 16 tiles</div></div>
+<div class="rail-card"><img src="img/class-2.webp" alt="Tile 2 character: sleepy face, blue nightcap" width="512" height="640" loading="lazy"><div class="rc-num">2</div><div class="rc-name">Starter tile</div><div class="rc-count">512 tiles</div></div>
+<div class="rail-card"><img src="img/class-4.webp" alt="Tile 4 character: bright eyes, soft smile" width="512" height="640" loading="lazy"><div class="rc-num">4</div><div class="rc-name">Everyday tile</div><div class="rc-count">384 tiles</div></div>
+<div class="rail-card"><img src="img/class-8.webp" alt="Tile 8 character: yawning face, blue nightcap" width="512" height="640" loading="lazy"><div class="rc-num">8</div><div class="rc-name">Rising tile</div><div class="rc-count">320 tiles</div></div>
+<div class="rail-card"><img src="img/class-16.webp" alt="Tile 16 character: backwards cap, wide grin" width="512" height="640" loading="lazy"><div class="rc-num">16</div><div class="rc-name">Bold tile</div><div class="rc-count">256 tiles</div></div>
+<div class="rail-card"><img src="img/class-32.webp" alt="Tile 32 character: backpack straps, warm smile" width="512" height="640" loading="lazy"><div class="rc-num">32</div><div class="rc-name">Charged tile</div><div class="rc-count">192 tiles</div></div>
+<div class="rail-card"><img src="img/class-64.webp" alt="Tile 64 character: denim cap, big grin" width="512" height="640" loading="lazy"><div class="rc-num">64</div><div class="rc-name">Loud tile</div><div class="rc-count">128 tiles</div></div>
+<div class="rail-card"><img src="img/class-128.webp" alt="Tile 128 character: calm smile, soft gold glow" width="512" height="640" loading="lazy"><div class="rc-num">128</div><div class="rc-name">Shining tile</div><div class="rc-count">96 tiles</div></div>
+<div class="rail-card"><img src="img/class-256.webp" alt="Tile 256 character: brass gear, bright gold glow" width="512" height="640" loading="lazy"><div class="rc-num">256</div><div class="rc-name">Blazing tile</div><div class="rc-count">64 tiles</div></div>
+<div class="rail-card"><img src="img/class-512.webp" alt="Tile 512 character: pixel sunglasses, gold chain" width="512" height="640" loading="lazy"><div class="rc-num">512</div><div class="rc-name">Royal tile</div><div class="rc-count">48 tiles</div></div>
+<div class="rail-card"><img src="img/class-1024.webp" alt="Tile 1024 character: fierce face, bursting light rays" width="512" height="640" loading="lazy"><div class="rc-num">1024</div><div class="rc-name">Mythic tile</div><div class="rc-count">32 tiles</div></div>
+<div class="rail-card grail"><img src="img/class-2048.webp" alt="Tile 2048 character: jeweled crown, halo, full gold glow" width="512" height="640" loading="lazy"><div class="rc-num">2048</div><div class="rc-name">Crowned Grail tile</div><div class="rc-count">16 tiles</div></div>
+</div>
+<a class="btn ghost" href="collection" style="margin-top:6px">View collection</a>
 </div>
 </section>
 
@@ -248,7 +290,7 @@
 </div>
 </footer>
 <script src="js/config.js?v=2"></script>
-<script src="js/site.js?v=3"></script>
+<script src="js/site.js?v=4"></script>
 <script src="js/game.js?v=2"></script>
 <script src="js/wl.js?v=1"></script>
 </body>
