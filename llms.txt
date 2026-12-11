@@ -6,16 +6,16 @@ Living pixel tiles on Robinhood Chain. A collection of 2,048 animated tile chara
 - Supply: 2,048 tiles across 11 classes (2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048)
 - Whitelist: 512 spots, free mint, entry via four X tasks, one wallet per person
 - Public: 1,536 tiles at 0.0007 ETH per tile, up to five per wallet
-- Mint: on OpenSea via SeaDrop at https://opensea.io/collection/2048-life, Robinhood Chain (chain ID 4663)
+- Mint: on OpenSea via SeaDrop at https://opensea.io/collection/2048-life-942428556, Robinhood Chain (chain ID 4663)
 - Mint windows (UTC): whitelist free Dec 11, 2026 08:00-08:30; public Dec 11, 2026 08:30 to Dec 12, 2026 08:30
 - Royalty: 10%
 - Phase two: staking vault plus a $2048 token as staking rewards; phase two is not live
-- Contract address: 0xb851e7156f6c7dda14b35a03320dae92c7dad046
+- Contract address: 0x7e85747CCaEB6F85F2652b12354951Fd4F68f869
 
 ## Pages
 - Home: https://2048.life/
 - Collection: https://2048.life/collection
-- Mint: https://opensea.io/collection/2048-life
+- Mint: https://opensea.io/collection/2048-life-942428556
 - Whitelist: https://2048.life/whitelist
 - Staking preview: https://2048.life/stake
 - Token $2048: https://2048.life/token
@@ -28,5 +28,5 @@ Living pixel tiles on Robinhood Chain. A collection of 2,048 animated tile chara
 
 ## Links
 - X: https://x.com/2048lifeRH
-- OpenSea: https://opensea.io/collection/2048-life
+- OpenSea: https://opensea.io/collection/2048-life-942428556
 - Robinhood Chain Explorer: https://explorer.mainnet.chain.robinhood.com
