@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171008">
+<title>Mint · 2048 LIFE</title>
+<meta name="description" content="Mint 2048 LIFE living tiles on Robinhood Chain. Whitelist mint is free, public mint is 0.0007 ETH, direct via SeaDrop or on OpenSea.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:title" content="Mint · 2048 LIFE">
+<meta property="og:description" content="Whitelist mint free at 08:00 UTC Dec 11, 2026. Public mint 0.0007 ETH at 08:30 UTC. Direct via SeaDrop on Robinhood Chain.">
+<meta property="og:image" content="https://2048.life/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=7">
+</head>
+<body>
+<header class="site">
+<div class="wrap nav">
+<a class="brand" href="./" aria-label="2048 LIFE home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="#c8ff1e"/><rect x="9" y="11" width="6" height="6" fill="#171008"/><rect x="19" y="11" width="6" height="6" fill="#171008"/><path d="M10 20 q7 6 14 0" stroke="#171008" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>2048 <b>LIFE</b></span></a>
+<nav>
+<a href="collection">Collection</a>
+<a href="mint">Mint</a>
+<a href="whitelist">Whitelist</a>
+<a href="stake">Stake</a>
+<a href="token">Token</a>
+<a href="docs">Docs</a>
+</nav>
+<div class="spacer"></div>
+<a class="btn lime small" href="mint">Mint now</a>
+<span class="pill">Dec 11 · 08:00 UTC</span>
+<button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+<div class="wrap mobile-menu">
+<a href="collection">01 · Collection</a>
+<a href="mint">02 · Mint</a>
+<a href="whitelist">03 · Whitelist</a>
+<a href="stake">04 · Stake</a>
+<a href="token">05 · Token</a>
+<a href="docs">06 · Docs</a>
+<a href="whitepaper">07 · Whitepaper</a>
+<a href="about">08 · About</a>
+<a href="https://opensea.io/collection/2048-life" target="_blank" rel="noopener">OpenSea collection</a>
+</div>
+</header>
+
+<main>
+<section class="hero mint-hero">
+<div class="wrap">
+<div class="board">
+<div class="tile digit-2">2</div>
+<div class="tile digit-0">0</div>
+<div class="tile digit-4">4</div>
+<div class="tile digit-8">8</div>
+<div class="cell mint-head">
+<span class="mono">Mint · Robinhood Chain · SeaDrop</span>
+<h1>Mint a living tile</h1>
+<p>Whitelist mint runs 08:00 to 08:30 UTC on Dec 11, 2026, free, one tile per wallet. Public mint runs 08:30 UTC Dec 11 to 08:30 UTC Dec 12, 2026, at 0.0007 ETH per tile, up to five tiles per wallet.</p>
+<div class="mint-phase">
+<span class="pill" id="phaseLine">Loading mint phase…</span>
+<span class="mono dim" id="countdownLine"></span>
+</div>
+<div class="mint-supply">
+<div class="mint-supply-row"><span class="mono dim">Supply</span><b id="supplyLine">… / 2,048 minted</b></div>
+<div class="mint-bar-track"><div class="mint-bar" id="supplyBar"></div></div>
+</div>
+</div>
+</div>
+
+<div class="board mint-console">
+<div class="cell mint-connect">
+<div>
+<b id="accountLine">No wallet connected</b>
+<p>Connect a browser wallet. Network switches to Robinhood Chain (4663) automatically, and whitelist status checks itself.</p>
+</div>
+<button class="btn lime" id="connectBtn" type="button">Connect wallet</button>
+</div>
+
+<div class="cell mint-stage">
+<span class="mono">Stage 1 · Whitelist</span>
+<div class="mint-price">FREE</div>
+<p>512 spots, one tile per wallet, gas only. Window: 08:00 to 08:30 UTC, Dec 11, 2026.</p>
+<p class="mint-status" id="wlStatus">Connect a wallet to check whitelist status.</p>
+<button class="btn lime mint-action" id="wlMintBtn" type="button" disabled>Whitelist opens 08:00 UTC</button>
+</div>
+
+<div class="cell mint-stage">
+<span class="mono">Stage 2 · Public</span>
+<div class="mint-price">0.0007 ETH</div>
+<p>1,536 tiles, up to five per wallet. Window: 08:30 UTC Dec 11 to 08:30 UTC Dec 12, 2026.</p>
+<div class="mint-qty">
+<span class="mono dim">Quantity</span>
+<div class="mint-stepper">
+<button class="btn ghost mint-step" id="qtyMinus" type="button" aria-label="Decrease quantity">−</button>
+<b id="qtyValue">1</b>
+<button class="btn ghost mint-step" id="qtyPlus" type="button" aria-label="Increase quantity">+</button>
+</div>
+<span class="mint-total">Total <b id="pubTotal">0.0007 ETH</b></span>
+</div>
+<button class="btn lime mint-action" id="pubMintBtn" type="button" disabled>Public opens 08:30 UTC</button>
+</div>
+
+<div class="cell mint-log-cell">
+<p class="mint-log" id="mintLog" aria-live="polite">Mint calls SeaDrop directly from your wallet. A free simulation runs before every transaction, so a closed stage or a missing whitelist spot costs nothing.</p>
+</div>
+</div>
+
+<div class="board mint-facts">
+<div class="cell fact"><span class="mono">Contract</span><b class="mint-addr"><a href="https://explorer.mainnet.chain.robinhood.com/address/0xb851e7156f6c7dda14b35a03320dae92c7dad046" target="_blank" rel="noopener">0xb851e715…ad046</a></b></div>
+<div class="cell fact"><span class="mono">Chain</span><b>Robinhood Chain · 4663</b></div>
+<div class="cell fact"><span class="mono">Gas</span><b>Paid in ETH, Robinhood Chain</b></div>
+<div class="cell fact"><span class="mono">Royalty</span><b>10%</b></div>
+</div>
+
+<div class="mint-alt">
+<div>
+<h2>Prefer OpenSea?</h2>
+<p class="lede">Same contract, same SeaDrop stages, same prices. OpenSea stays available as an alternative venue, and tiles appear in your wallet either way.</p>
+</div>
+<a class="btn ghost" href="https://opensea.io/collection/2048-life" target="_blank" rel="noopener">Mint on OpenSea</a>
+</div>
+
+<div class="mint-faq">
+<details><summary>Which wallet and network do I need?</summary><p>Any browser wallet works: MetaMask, Rabby, Coinbase Wallet, or a wallet app browser on mobile. Connect above and network switches to Robinhood Chain (chain ID 4663) for you. Keep a little ETH on Robinhood Chain for gas, plus 0.0007 ETH per tile for public mint.</p></details>
+<details><summary>How does whitelist checking work?</summary><p>Connect with your registered wallet and status appears instantly. Whitelist spots were locked on-chain as a merkle root before mint day, so only registered wallets can mint free, one tile each, between 08:00 and 08:30 UTC on Dec 11, 2026.</p></details>
+<details><summary>What happens after mint?</summary><p>Your tile lands in your wallet as an ERC-721 NFT and shows up on OpenSea under 2048 LIFE. Staking and $2048 token plans follow in phase two. Read <a href="docs">Docs</a> and <a href="whitepaper">Whitepaper</a> for details.</p></details>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="brand" href="./" aria-label="2048 LIFE home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="#c8ff1e"/><rect x="9" y="11" width="6" height="6" fill="#171008"/><rect x="19" y="11" width="6" height="6" fill="#171008"/><path d="M10 20 q7 6 14 0" stroke="#171008" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>2048 <b>LIFE</b></span></a>
+<p style="margin-top:12px">Living pixel tiles on Robinhood Chain. A 2,048 piece collection built around a classic puzzle board.</p>
+<p class="mono mint-foot-addr" style="margin-top:14px">Contract: <a href="https://explorer.mainnet.chain.robinhood.com/address/0xb851e7156f6c7dda14b35a03320dae92c7dad046" target="_blank" rel="noopener">0xb851e7156f6c7dda14b35a03320dae92c7dad046</a></p>
+<p style="margin-top:6px">Royalty 10% · Chain: Robinhood Chain · Chain ID 4663</p>
+</div>
+<div>
+<h4>Project</h4>
+<a href="collection">Collection</a>
+<a href="mint">Mint</a>
+<a href="whitelist">Whitelist</a>
+<a href="stake">Stake</a>
+<a href="token">Token $2048</a>
+<a href="docs">Docs</a>
+<a href="whitepaper">Whitepaper</a>
+</div>
+<div>
+<h4>Legal</h4>
+<a href="about">About</a>
+<a href="terms">Terms of Use</a>
+<a href="privacy">Privacy Policy</a>
+<a href="disclaimer">Disclaimer</a>
+</div>
+<div>
+<h4>Links</h4>
+<a href="https://opensea.io/collection/2048-life" target="_blank" rel="noopener">OpenSea</a>
+<a href="https://explorer.mainnet.chain.robinhood.com" target="_blank" rel="noopener">Robinhood Chain Explorer</a>
+<a href="https://x.com/2048lifeRH" target="_blank" rel="noopener">X · @2048lifeRH</a>
+</div>
+</div>
+<div class="foot-bottom">
+<span>© 2026 2048 LIFE</span>
+<span>Mint direct via SeaDrop, or on OpenSea</span>
+</div>
+</div>
+</footer>
+<script src="js/config.js?v=2"></script>
+<script src="js/site.js?v=6"></script>
+<script src="js/mint.js?v=1"></script>
+</body>
+</html>
